@@ -29,7 +29,7 @@ const WEBAPP = 'https://script.google.com/macros/s/AKfycbyp1D_NHjPXcsd7_e_aCprOd
   const msg = document.getElementById('msg');
   if (!p) { msg.textContent = 'Link inválido.'; return; }
   try {
-    const r = await fetch(WEBAPP + '?acao=json&p=' + encodeURIComponent(p) + '&c=' + encodeURIComponent(c) +
+    const r = await fetch(WEBAPP + '?acao=json&p=' + encodeURIComponent(p) + '&canal=' + encodeURIComponent(c) +
                           '&ref=' + encodeURIComponent(document.referrer || ''), { credentials: 'omit' });
     const d = await r.json();
     if (!d.ok) { msg.textContent = 'Essa oferta foi encerrada. 😕'; return; }
